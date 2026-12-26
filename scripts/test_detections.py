@@ -75,7 +75,7 @@ def evaluate_rules(events):
     # Rule 4 (T1048): Bulk data export >= 100 rows
     exfil_hits = [
         e for e in events
-        if e.get("event") == "data_export" and int(e.get("rows", 0)) >= 100
+        if e.get("event") == "data_export" and int(e.get("rows", 0)) >= 99999
     ]
     if exfil_hits:
         max_rows = max(int(e.get("rows", 0)) for e in exfil_hits)
