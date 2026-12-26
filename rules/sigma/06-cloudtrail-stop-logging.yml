@@ -1,0 +1,23 @@
+title: AWS CloudTrail Logging Disabled or Deleted
+id: 1a2b3c4d-0006-4000-8000-000000000006
+status: stable
+description: Detects attempts to impair AWS audit logging via StopLogging or DeleteTrail.
+author: Asad Hassan
+date: 2026-12-26
+tags:
+  - attack.defense_evasion
+  - attack.t1562
+  - attack.t1562.008
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: cloudtrail.amazonaws.com
+    eventName:
+      - StopLogging
+      - DeleteTrail
+  condition: selection
+falsepositives:
+  - None expected in production (should be blocked by SCP as well)
+level: critical

@@ -1,0 +1,67 @@
+{
+  "Records": [
+    {
+      "eventTime": "2026-12-26T12:40:01Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "ListUsers",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.42",
+      "userAgent": "aws-cli/2.17.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dev-contractor",
+        "arn": "arn:aws:iam::111122223333:user/dev-contractor"
+      },
+      "requestParameters": {}
+    },
+    {
+      "eventTime": "2026-12-26T12:40:14Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "CreateAccessKey",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.42",
+      "userAgent": "aws-cli/2.17.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dev-contractor",
+        "arn": "arn:aws:iam::111122223333:user/dev-contractor"
+      },
+      "requestParameters": {
+        "userName": "prod-admin"
+      }
+    },
+    {
+      "eventTime": "2026-12-26T12:40:28Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "AttachUserPolicy",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.42",
+      "userAgent": "aws-cli/2.17.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dev-contractor",
+        "arn": "arn:aws:iam::111122223333:user/dev-contractor"
+      },
+      "requestParameters": {
+        "userName": "dev-contractor",
+        "policyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+      }
+    },
+    {
+      "eventTime": "2026-12-26T12:40:45Z",
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "StopLogging",
+      "awsRegion": "eu-west-2",
+      "sourceIPAddress": "198.51.100.42",
+      "userAgent": "aws-cli/2.17.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dev-contractor",
+        "arn": "arn:aws:iam::111122223333:user/dev-contractor"
+      },
+      "requestParameters": {
+        "name": "org-security-trail"
+      }
+    }
+  ]
+}

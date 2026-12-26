@@ -1,0 +1,48 @@
+- list: shell_binaries
+  items: [sh, bash, ash, dash, zsh]
+
+- list: net_exfil_binaries
+  items: [curl, wget, nc, ncat, socat]
+
+- macro: in_container
+  condition: container.id != host
+
+- rule: Unexpected Interactive Shell in Container
+  desc: Detects an interactive shell spawned inside a running container (MITRE T1059.004).
+  condition: >
+    evt.type = execve and evt.dir = < and in_container
+    and proc.name in (shell_binaries)
+  output: >
+    Unexpected shell spawned in container
+    (user=%user.name container=%container.name image=%container.image.repository
+    proc=%proc.name parent=%proc.pname cmdline=%proc.cmdline)
+  priority: WARNING
+  tags: [container, shell, mitre_execution, T1059.004]
+
+- rule: Sensitive Credential or ServiceAccount Token Read in Container
+  desc: Detects a container process reading /etc/shadow, Kubernetes PKI keys, or a mounted ServiceAccount token (MITRE T1552.001).
+  condition: >
+    evt.type in (open, openat, openat2) and evt.dir = < and evt.is_open_read = true
+    and in_container
+    and (
+      fd.name = /etc/shadow
+      or fd.name startswith /etc/kubernetes/pki
+      or fd.name = /var/run/secrets/kubernetes.io/serviceaccount/token
+    )
+  output: >
+    Sensitive credential file read inside container
+    (user=%user.name container=%container.name file=%fd.name proc=%proc.name cmdline=%proc.cmdline)
+  priority: CRITICAL
+  tags: [container, credential_access, mitre_credential_access, T1552.001]
+
+- rule: Network Utility Executed Inside Container
+  desc: Detects curl, wget, or netcat launched inside a minimal app container for post-exploitation download or exfiltration (MITRE T1048).
+  condition: >
+    evt.type = execve and evt.dir = < and in_container
+    and proc.name in (net_exfil_binaries)
+  output: >
+    Network utility executed in container
+    (user=%user.name container=%container.name image=%container.image.repository
+    proc=%proc.name cmdline=%proc.cmdline)
+  priority: NOTICE
+  tags: [container, network, mitre_exfiltration, T1048]

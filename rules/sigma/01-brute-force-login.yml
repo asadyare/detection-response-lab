@@ -1,0 +1,24 @@
+title: Credential Brute Force Followed by Login Success
+id: 1a2b3c4d-0001-4000-8000-000000000001
+status: stable
+description: Detects 5 or more failed logins for a user from the same source IP, especially when followed by a successful login.
+author: Asad Hassan
+date: 2026-12-26
+tags:
+  - attack.credential_access
+  - attack.t1110
+  - attack.t1110.001
+logsource:
+  product: demo-app
+  service: auth
+detection:
+  selection_fail:
+    event: auth_failure
+    status: 401
+  selection_success:
+    event: auth_success
+    status: 200
+  condition: selection_fail | count() by src_ip, username >= 5
+falsepositives:
+  - Users mistyping a password repeatedly behind a shared NAT IP
+level: high

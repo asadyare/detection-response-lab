@@ -1,0 +1,20 @@
+title: Anomalous Bulk Data Export (Potential Exfiltration)
+id: 1a2b3c4d-0004-4000-8000-000000000004
+status: stable
+description: Detects unusually large data exports exceeding normal row or byte baselines.
+author: Asad Hassan
+date: 2026-12-26
+tags:
+  - attack.exfiltration
+  - attack.t1048
+logsource:
+  product: demo-app
+  service: web
+detection:
+  selection:
+    event: data_export
+    rows|gte: 100
+  condition: selection
+falsepositives:
+  - Scheduled end-of-quarter finance exports (allowlist by service account)
+level: critical

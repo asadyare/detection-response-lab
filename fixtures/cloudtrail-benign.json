@@ -1,0 +1,46 @@
+{
+  "Records": [
+    {
+      "eventTime": "2026-12-26T12:10:00Z",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "GetCallerIdentity",
+      "awsRegion": "eu-west-2",
+      "sourceIPAddress": "10.0.1.15",
+      "userAgent": "aws-cli/2.17.0",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ci-deploy-role/github-actions"
+      },
+      "requestParameters": {}
+    },
+    {
+      "eventTime": "2026-12-26T12:10:05Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "eu-west-2",
+      "sourceIPAddress": "10.0.1.15",
+      "userAgent": "aws-cli/2.17.0",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ci-deploy-role/github-actions"
+      },
+      "requestParameters": {
+        "bucketName": "lab-app-artifacts",
+        "key": "releases/v1.0.0.tar.gz"
+      }
+    },
+    {
+      "eventTime": "2026-12-26T12:10:12Z",
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "DescribeTrails",
+      "awsRegion": "eu-west-2",
+      "sourceIPAddress": "10.0.1.20",
+      "userAgent": "Terraform/1.9.0",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::111122223333:assumed-role/terraform-readonly/plan"
+      },
+      "requestParameters": {}
+    }
+  ]
+}

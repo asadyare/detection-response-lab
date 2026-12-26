@@ -1,0 +1,9 @@
+{"timestamp": "2026-12-26T12:03:57.506974+00:00", "service": "demo-app", "event": "service_started", "port": 5000}
+{"timestamp": "2026-12-26T12:05:03.438529+00:00", "service": "demo-app", "event": "auth_success", "src_ip": "172.19.0.1", "username": "alice", "path": "/login", "status": 200, "bytes": 44, "user_agent": "curl/8.18.0"}
+{"timestamp": "2026-12-26T12:05:03.450410+00:00", "service": "demo-app", "event": "search_query", "src_ip": "172.19.0.1", "path": "/search", "query": "invoice", "status": 200, "bytes": 53, "user_agent": "curl/8.18.0"}
+{"timestamp": "2026-12-26T12:28:00.546075+00:00", "service": "demo-app", "event": "auth_success", "src_ip": "172.19.0.1", "username": "alice", "path": "/login", "status": 200, "bytes": 44, "user_agent": "curl/8.18.0"}
+{"timestamp": "2026-12-26T12:28:00.554342+00:00", "service": "demo-app", "event": "auth_success", "src_ip": "172.19.0.1", "username": "bob", "path": "/login", "status": 200, "bytes": 42, "user_agent": "curl/8.18.0"}
+{"timestamp": "2026-12-26T12:28:00.568922+00:00", "service": "demo-app", "event": "search_query", "src_ip": "172.19.0.1", "path": "/search", "query": "invoice", "status": 200, "bytes": 53, "user_agent": "curl/8.18.0"}
+{"timestamp": "2026-12-26T12:28:00.576793+00:00", "service": "demo-app", "event": "search_query", "src_ip": "172.19.0.1", "path": "/search", "query": "quarterly-report", "status": 200, "bytes": 62, "user_agent": "curl/8.18.0"}
+{"timestamp": "2026-12-26T12:28:00.584079+00:00", "service": "demo-app", "event": "search_query", "src_ip": "172.19.0.1", "path": "/search", "query": "status", "status": 200, "bytes": 52, "user_agent": "curl/8.18.0"}
+{"timestamp": "2026-12-26T12:28:00.592775+00:00", "service": "demo-app", "event": "data_export", "src_ip": "172.19.0.1", "path": "/export", "rows": 5, "status": 200, "bytes": 264, "user_agent": "curl/8.18.0"}

@@ -1,0 +1,28 @@
+title: Sensitive Endpoint and Secret File Reconnaissance
+id: 1a2b3c4d-0003-4000-8000-000000000003
+status: stable
+description: Detects probing of common sensitive files and admin endpoints returning HTTP 404.
+author: Asad Hassan
+date: 2026-12-26
+tags:
+  - attack.reconnaissance
+  - attack.t1595
+  - attack.t1595.003
+logsource:
+  product: demo-app
+  service: web
+detection:
+  selection:
+    event: http_not_found
+    status: 404
+    path|contains:
+      - "/.env"
+      - "/.git/"
+      - "/admin"
+      - "/backup.sql"
+      - "/wp-login.php"
+      - "/actuator/"
+  condition: selection | count() by src_ip >= 3
+falsepositives:
+  - Broken bookmarks or legacy health checks
+level: medium

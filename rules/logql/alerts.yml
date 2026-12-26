@@ -1,0 +1,38 @@
+groups:
+  - name: demo-app-detections
+    rules:
+      - alert: BruteForceLoginAttempt
+        expr: sum by (src_ip, username) (count_over_time({job="app"} | json | event="auth_failure" [5m])) >= 5
+        for: 0m
+        labels:
+          severity: high
+          mitre_technique: T1110
+        annotations:
+          summary: "Brute force login detected for {{ $labels.username }} from {{ $labels.src_ip }}"
+
+      - alert: WebExploitProbeDetected
+        expr: count_over_time({job="app"} | json | event="search_query" | query =~ ".*(' OR '|UNION SELECT|\\.\\./|\\$\\{jndi:).*" [5m]) >= 1
+        for: 0m
+        labels:
+          severity: high
+          mitre_technique: T1190
+        annotations:
+          summary: "Web exploit payload seen in /search query"
+
+      - alert: SensitivePathReconnaissance
+        expr: sum by (src_ip) (count_over_time({job="app"} | json | event="http_not_found" | path =~ "^(/\\.env|/\\.git/.*|/admin|/backup\\.sql|/wp-login\\.php|/actuator/.*)$" [5m])) >= 3
+        for: 0m
+        labels:
+          severity: medium
+          mitre_technique: T1595
+        annotations:
+          summary: "Sensitive path scanning from {{ $labels.src_ip }}"
+
+      - alert: BulkDataExfiltrationSpike
+        expr: count_over_time({job="app"} | json | event="data_export" | rows >= 100 [5m]) >= 1
+        for: 0m
+        labels:
+          severity: critical
+          mitre_technique: T1048
+        annotations:
+          summary: "Bulk data export (>= 100 rows) detected"

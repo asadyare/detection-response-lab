@@ -1,0 +1,26 @@
+title: AWS IAM Persistence or Privilege Escalation via CloudTrail
+id: 1a2b3c4d-0005-4000-8000-000000000005
+status: stable
+description: Detects creating an IAM access key for another user or attaching AdministratorAccess to an IAM user.
+author: Asad Hassan
+date: 2026-12-26
+tags:
+  - attack.persistence
+  - attack.privilege_escalation
+  - attack.t1098
+  - attack.t1098.001
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection_create_key:
+    eventSource: iam.amazonaws.com
+    eventName: CreateAccessKey
+  selection_admin_attach:
+    eventSource: iam.amazonaws.com
+    eventName: AttachUserPolicy
+    requestParameters.policyArn|endswith: ":policy/AdministratorAccess"
+  condition: selection_create_key or selection_admin_attach
+falsepositives:
+  - Planned break-glass admin provisioning by IAM automation
+level: critical

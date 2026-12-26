@@ -1,0 +1,52 @@
+name: detection-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  replay-detections:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Validate Sigma rules
+        run: python3 scripts/validate_sigma.py
+
+      - name: Replay app attack and benign fixtures
+        run: python3 scripts/test_detections.py
+
+      - name: Replay AWS CloudTrail attack and benign fixtures
+        run: python3 scripts/test_cloudtrail_detections.py
+
+  validate-falco:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Validate custom Falco rules
+        run: |
+          docker run --rm --entrypoint falco \
+            -v "$PWD/rules/falco/custom_container_rules.yaml:/etc/falco/custom_container_rules.yaml:ro" \
+            falcosecurity/falco:0.39.2 \
+            --validate /etc/falco/custom_container_rules.yaml
+
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+
+      - name: Scan for hardcoded secrets
+        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
